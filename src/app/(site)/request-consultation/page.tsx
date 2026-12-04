@@ -1,4 +1,3 @@
-import { ContactButtons } from "@/components/ContactButtons";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Split } from "@/components/ui";
 import { serviceOptions } from "@/content/forms";
@@ -26,10 +25,6 @@ export default async function RequestConsultationPage({ searchParams }: PageProp
       </header>
       <Split title="Business Enquiry Form" intro="Share a few details about your business needs, and our team can connect with you to discuss suitable solutions.">
         <EnquiryForm key={selected} initialService={selected} submitLabel="Submit Business Enquiry" />
-        <div className="mt-14 border-t border-line pt-8">
-          <h2 className="mb-5 text-xl font-semibold">Prefer to speak directly?</h2>
-          <ContactButtons />
-        </div>
       </Split>
     </>
   );

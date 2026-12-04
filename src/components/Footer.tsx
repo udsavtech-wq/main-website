@@ -2,6 +2,7 @@ import Link from "next/link";
 import { company, contact, fullAddress, placeholders, social } from "@/config/site";
 import { footerNav } from "@/content/navigation";
 import { contactLinks, telHref } from "@/lib/contact-links";
+import { ContactIcon } from "./ContactIcon";
 import { Logo } from "./Logo";
 
 export function Footer() {
@@ -13,15 +14,25 @@ export function Footer() {
           <p className="mt-6 max-w-sm font-display text-lg leading-snug text-white">{company.tagline}</p>
           <p className="mt-3">IT Staffing | SAP Managed Services | Technology Consulting</p>
           <address className="mt-6 max-w-sm leading-relaxed not-italic">{fullAddress}</address>
-          <p className="mt-4">
-            {contactLinks.email ? <a href={contactLinks.email} className="hover:text-white">{contact.email}</a> : placeholders.email}
-            <br />
-            {contact.phones.length
-              ? contact.phones.map((phone) => (
-                  <a key={phone} href={telHref(phone)} className="block hover:text-white">{phone}</a>
-                ))
-              : placeholders.phone}
-          </p>
+          <ul className="mt-4 space-y-2">
+            <li className="flex items-center gap-3">
+              <ContactIcon type="email" label="Email" />
+              {contactLinks.email ? <a href={contactLinks.email} className="break-all hover:text-white">{contact.email}</a> : placeholders.email}
+            </li>
+            {contact.phones.length ? (
+              contact.phones.map((phone) => (
+                <li key={phone} className="flex items-center gap-3">
+                  <ContactIcon type="phone" label="Phone" />
+                  <a href={telHref(phone)} className="hover:text-white">{phone}</a>
+                </li>
+              ))
+            ) : (
+              <li className="flex items-center gap-3">
+                <ContactIcon type="phone" label="Phone" />
+                {placeholders.phone}
+              </li>
+            )}
+          </ul>
         </div>
         <div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">

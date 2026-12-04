@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ContactButtons } from "@/components/ContactButtons";
+import { ContactIcon } from "@/components/ContactIcon";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Arrow, Split } from "@/components/ui";
-import { company, contact, fullAddress, mapSearch, placeholders, websiteUrl } from "@/config/site";
+import { company, contact, fullAddress, mapSearch, placeholders } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -17,9 +17,8 @@ const mapQuery = encodeURIComponent(mapSearch);
 
 export default function ContactPage() {
   const details = [
-    ["Email", contact.email || placeholders.email],
-    ["Phone", contact.phones.join(", ") || placeholders.phone],
-    ["Website", websiteUrl || placeholders.website],
+    [<ContactIcon key="email" type="email" label="Email" />, contact.email || placeholders.email, "email"],
+    [<ContactIcon key="phone" type="phone" label="Phone" />, contact.phones.join(", ") || placeholders.phone, "phone"],
   ];
   return (
     <>
@@ -39,14 +38,13 @@ export default function ContactPage() {
             <p className="mt-6 font-display text-lg font-semibold text-ink">{company.legalName}</p>
             <address className="mt-2 max-w-md leading-relaxed not-italic">{fullAddress}</address>
             <dl className="mt-8 border-t border-line">
-              {details.map(([term, value]) => (
-                <div key={term} className="grid grid-cols-[6rem_1fr] border-b border-line py-3.5">
+              {details.map(([term, value, id]) => (
+                <div key={id as string} className="grid grid-cols-[6rem_1fr] border-b border-line py-3.5">
                   <dt>{term}</dt>
                   <dd className="font-medium break-words text-ink">{value}</dd>
                 </div>
               ))}
             </dl>
-            <div className="mt-8"><ContactButtons /></div>
             <div className="mt-10 grid gap-8 sm:grid-cols-2">
               <div>
                 <h3 className="font-semibold">Business Enquiries</h3>
