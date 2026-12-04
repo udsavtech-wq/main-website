@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { company, contact, fullAddress, placeholders, social } from "@/config/site";
 import { footerNav } from "@/content/navigation";
-import { contactLinks } from "@/lib/contact-links";
+import { contactLinks, telHref } from "@/lib/contact-links";
 import { Logo } from "./Logo";
 
 export function Footer() {
@@ -16,7 +16,11 @@ export function Footer() {
           <p className="mt-4">
             {contactLinks.email ? <a href={contactLinks.email} className="hover:text-white">{contact.email}</a> : placeholders.email}
             <br />
-            {contactLinks.phone ? <a href={contactLinks.phone} className="hover:text-white">{contact.phone}</a> : placeholders.phone}
+            {contact.phones.length
+              ? contact.phones.map((phone) => (
+                  <a key={phone} href={telHref(phone)} className="block hover:text-white">{phone}</a>
+                ))
+              : placeholders.phone}
           </p>
         </div>
         <div>

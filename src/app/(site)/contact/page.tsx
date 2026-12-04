@@ -18,7 +18,7 @@ const mapQuery = encodeURIComponent(mapSearch);
 export default function ContactPage() {
   const details = [
     ["Email", contact.email || placeholders.email],
-    ["Phone", contact.phone || placeholders.phone],
+    ["Phone", contact.phones.join(", ") || placeholders.phone],
     ["Website", websiteUrl || placeholders.website],
   ];
   return (

@@ -54,7 +54,7 @@ const verticals = [
 
 export default function HomePage() {
   return (
-    <>
+    <div className="home">
       <section className="bg-navy text-slate-200">
         <div className="grid lg:grid-cols-[1.2fr_1fr]">
           <div className="flex items-center px-5 py-14 sm:px-8 lg:py-28 lg:pr-16 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
@@ -200,6 +200,6 @@ export default function HomePage() {
           { label: "Request a Consultation", href: "/request-consultation" },
         ]}
       />
-    </>
+    </div>
   );
 }

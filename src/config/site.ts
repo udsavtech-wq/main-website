@@ -2,9 +2,12 @@
  * EDIT THIS FILE to add the real contact details.
  * Leave a value as "" to keep showing its placeholder text on the website.
  */
+const phones = ["+91 99596 72265", "+91 99639 02064"];
+
 export const contact = {
-  email: "", // e.g. "info@example.com"
-  phone: "", // e.g. "+91 90000 00000"
+  email: "Vamsik.karri@udsavtechsoft.com",
+  phones,
+  phone: phones[0] ?? "", // main number, used by the "Call Our Team" button
   whatsapp: "", // digits with country code, e.g. "919000000000"
 };
 
