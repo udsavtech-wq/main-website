@@ -42,6 +42,43 @@ export async function signOut() {
   redirect("/admin/login");
 }
 
+export type PasswordState = { error?: string; success?: boolean };
+
+export async function changePassword(_state: PasswordState, formData: FormData): Promise<PasswordState> {
+  const admin = await requireAdmin();
+  const current = String(formData.get("current") ?? "");
+  const next = String(formData.get("next") ?? "");
+  const confirm = String(formData.get("confirm") ?? "");
+
+  if (!current || !next || !confirm) return { error: "Fill in all three fields." };
+  if (next.length < 12) return { error: "The new password must be at least 12 characters." };
+  if (next.length > 72) return { error: "The new password must be 72 characters or fewer." };
+  if (next !== confirm) return { error: "The new passwords do not match." };
+  if (next === current) return { error: "The new password must be different from the current one." };
+  if (!admin.email) return { error: "This account has no email on record." };
+
+  try {
+    if (!(await withinRateLimit("change-password", 5, 900))) {
+      return { error: "Too many attempts. Please wait 15 minutes and try again." };
+    }
+    const supabase = await sessionClient();
+    // Re-verify the current password so a left-open session cannot change it.
+    const verify = await supabase.auth.signInWithPassword({ email: admin.email, password: current });
+    if (verify.error) return { error: "The current password is incorrect." };
+
+    const { error } = await supabase.auth.updateUser({ password: next });
+    if (error) {
+      console.error("Password change failed", error);
+      return { error: error.message || "The password could not be changed." };
+    }
+    await supabase.auth.signOut({ scope: "others" });
+  } catch (error) {
+    console.error("Password change failed", error);
+    return { error: "The password could not be changed right now." };
+  }
+  return { success: true };
+}
+
 function idFrom(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   if (!isUuid(id)) throw new Error("Invalid record id.");

@@ -55,7 +55,7 @@ const verticals = [
 export default function HomePage() {
   return (
     <div className="home">
-      <section className="bg-navy text-slate-200">
+      <section className="bg-navy bg-hero text-slate-200">
         <div className="grid lg:grid-cols-[1.2fr_1fr]">
           <div className="flex items-center px-5 py-14 sm:px-8 lg:py-28 lg:pr-16 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
             <div className="rise max-w-2xl">
@@ -106,7 +106,7 @@ export default function HomePage() {
           <h2 className="h-section">Our Core Services</h2>
           <div className="mt-12 grid gap-8 lg:grid-cols-2">
             {verticals.map((vertical) => (
-              <article key={vertical.title} className="flex flex-col bg-white">
+              <article key={vertical.title} className="card flex flex-col">
                 <div className="relative aspect-[16/9]">
                   <Image src={vertical.photo.src} alt={vertical.photo.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
                 </div>
@@ -124,7 +124,7 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-          <div className="mt-8 flex flex-col gap-6 border-l-4 border-teal bg-white p-6 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mt-8 flex flex-col gap-6 rounded-xl border-l-4 border-teal bg-white p-6 shadow-md sm:p-9 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-3xl">
               <p className="text-sm font-semibold text-teal-ink">IT Consulting & Technology Solutions</p>
               <h3 className="mt-2 text-xl font-semibold">Technology Expertise That Moves Your Business Forward.</h3>

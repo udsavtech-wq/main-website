@@ -15,6 +15,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
             <Link href="/admin/jobs" className="hover:text-royal">Job openings</Link>
             <Link href="/admin/enquiries" className="hover:text-royal">Enquiries</Link>
             <Link href="/admin/applications" className="hover:text-royal">Applications</Link>
+            <Link href="/admin/account" className="hover:text-royal">Password</Link>
             <form action={signOut}><button type="submit" className="btn btn-secondary min-h-10 py-2">Sign out</button></form>
           </nav>
         </div>

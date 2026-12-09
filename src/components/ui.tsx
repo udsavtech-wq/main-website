@@ -36,7 +36,7 @@ export function PageHero({ eyebrow, title, lead, photo, actions }: {
   actions?: Action[];
 }) {
   return (
-    <section className="bg-navy text-slate-200">
+    <section className="bg-navy bg-hero text-slate-200">
       <div className="grid lg:grid-cols-[1.15fr_1fr]">
         <div className="flex items-center px-5 py-14 sm:px-8 lg:py-24 lg:pr-16 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
           <div className="rise max-w-2xl">
@@ -149,7 +149,7 @@ export function CategoryTable({ categories }: { categories: { title: string; ite
 
 export function CtaBand({ title, body, actions }: { title: string; body?: string; actions: Action[] }) {
   return (
-    <section className="bg-navy-deep py-16 lg:py-20">
+    <section className="bg-navy-deep bg-cta py-16 lg:py-20">
       <div className="shell flex flex-col gap-9 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-2xl">
           <h2 className="h-section text-white">{title}</h2>
